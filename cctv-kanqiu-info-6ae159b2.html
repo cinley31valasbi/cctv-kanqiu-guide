@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看球直播 · 赛事资料索引与导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 深色头图区 */
+        .hero {
+            background: #0b1120;
+            background-image: radial-gradient(circle at 10% 30%, #1a2639 0%, #0b1120 80%);
+            color: #e2e8f0;
+            padding: 3.5rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .hero .sub a {
+            color: #7dd3fc;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        .hero .sub a:hover {
+            color: #bae6fd;
+        }
+
+        /* 导航条（简易） */
+        .top-nav {
+            background: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            padding: 0.75rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem 3rem;
+            font-size: 0.95rem;
+        }
+
+        .top-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .top-nav a:hover {
+            color: #f1f5f9;
+            border-bottom-color: #38bdf8;
+        }
+
+        .top-nav .active {
+            color: #f1f5f9;
+            border-bottom-color: #38bdf8;
+        }
+
+        /* 正文容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+            flex: 1;
+        }
+
+        /* 信息卡片导语 */
+        .intro-block {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2.5rem;
+        }
+
+        .intro-block h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+        }
+
+        .intro-block p {
+            margin-bottom: 0.75rem;
+        }
+
+        .intro-block a {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .intro-block a:hover {
+            color: #1d4ed8;
+        }
+
+        /* 三场景模块网格 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2.2rem 0 1.5rem;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem 2rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9edf2;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scene-card h3 span {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .scene-card p {
+            color: #334155;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .scene-card .tag {
+            display: inline-block;
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            background: #eef2f6;
+            color: #1e293b;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+        }
+
+        .scene-card a {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .scene-card a:hover {
+            color: #1e40af;
+        }
+
+        /* 常见说明区域（FAQ 摘要） */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem 2.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            margin: 2rem 0 1rem;
+        }
+
+        .faq-summary h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #0f172a;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .faq-item a {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .faq-item a:hover {
+            color: #1d4ed8;
+        }
+
+        /* 提示小条 */
+        .info-note {
+            background: #eef6ff;
+            border-left: 4px solid #2563eb;
+            padding: 1rem 1.6rem;
+            border-radius: 12px;
+            margin: 2rem 0 0.5rem;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+
+        .info-note a {
+            color: #2563eb;
+            font-weight: 500;
+            text-decoration: underline;
+        }
+
+        .info-note a:hover {
+            color: #1e40af;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 2rem 2rem 1.8rem;
+            font-size: 0.85rem;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .footer a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 2.5rem 1.2rem 2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 1.8rem 1rem 3rem;
+            }
+            .intro-block, .faq-summary {
+                padding: 1.5rem 1.2rem;
+            }
+            .scene-card {
+                padding: 1.5rem;
+            }
+            .top-nav {
+                gap: 1rem 1.5rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="top-nav">
+    <a href="#intro" class="active">资料总览</a>
+    <a href="#scene">使用场景</a>
+    <a href="#faq">常见说明</a>
+    <a href="https://cctv-kanqiu.com" target="_blank">看球直播</a>
+</nav>
+
+<!-- 深色头图 -->
+<header class="hero">
+    <h1>赛事信息索引 · 看球直播</h1>
+    <div class="sub">
+        从资料整理的角度汇集比赛观看路径、联赛动态与直播资源。<br>
+        日常关注足球、篮球及综合赛事，可参考 <a href="https://cctv-kanqiu.com">看球直播</a> 提供的信号聚合与赛程列表。
+    </div>
+</header>
+
+<!-- 正文区 -->
+<div class="container">
+
+    <!-- 核心介绍 -->
+    <div id="intro" class="intro-block">
+        <h2>关于这份索引</h2>
+        <p>
+            本页面向希望快速了解赛事直播信息来源的用户。基于公开可用的赛事数据与直播平台汇总，将零散的信息整理为可浏览的结构。<strong>「看球直播」</strong>作为一个聚合型站点，收集了多类赛事的直播地址与实时比分，方便球迷集中查阅。
+        </p>
+        <p>
+            内容涵盖足球（欧洲五大联赛、中超、亚冠）、篮球（NBA、CBA、欧洲篮球）以及网球、电竞等热门项目。每个模块的链接均指向对应的直播或数据页面，其中主要入口为 <a href="https://cctv-kanqiu.com">看球直播</a>，页面内按联赛与比赛时间组织信息。
+        </p>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <h2 style="font-weight:500; font-size:1.3rem; margin: 1.8rem 0 0.2rem;" id="scene">常见使用场景</h2>
+    <div class="scene-grid">
+        <!-- 场景 1 -->
+        <div class="scene-card">
+            <h3><span>⚽</span> 足球联赛跟踪</h3>
+            <p>英超、西甲、意甲、德甲、法甲及欧冠等主流赛事，每轮比赛前更新对阵与直播源。支持按日期筛选，可一键跳转至 <a href="https://cctv-kanqiu.com">看球直播</a> 对应场次页面。</p>
+            <p>附加数据：实时积分榜、射手榜、红黄牌统计。</p>
+            <span class="tag">约 2000 场/赛季</span>
+        </div>
+        <!-- 场景 2 -->
+        <div class="scene-card">
+            <h3><span>🏀</span> 篮球赛事速览</h3>
+            <p>NBA 常规赛、季后赛、总决赛，CBA 及 FIBA 国际比赛。提供中文解说与英文原声切换选项。比赛开始前 30 分钟更新链接，信息来源 <a href="https://cctv-kanqiu.com">看球直播</a> 的篮球分区。</p>
+            <p>同步显示球队近期战绩与伤病名单（非医疗建议）。</p>
+            <span class="tag">每日约 6–12 场</span>
+        </div>
+        <!-- 场景 3 -->
+        <div class="scene-card">
+            <h3><span>🎾</span> 综合赛事 & 电竞</h3>
+            <p>网球大满贯、斯诺克、F1、UFC 以及英雄联盟、DOTA2 国际邀请赛等。垂直类目按时间线排布，避免赛程冲突。聚合页中部分内容直接引用 <a href="https://cctv-kanqiu.com">看球直播</a> 的跨类目频道。</p>
+            <p>提供赛事预告推送（需自行关注）。</p>
+            <span class="tag">覆盖 30+ 项目</span>
+        </div>
+    </div>
+
+    <!-- 常见说明（FAQ 摘要） -->
+    <div id="faq" class="faq-summary">
+        <h3>常见说明与提示</h3>
+
+        <div class="faq-item">
+            <strong>▪ 直播源是否稳定？</strong>
+            <p>聚合站点的链接来源多样，多数为官方或授权转播商信号。实际观看体验受网络与设备影响，建议提前 5–10 分钟测试。如遇失效，可刷新页面或切换线路，<a href="https://cctv-kanqiu.com">看球直播</a> 通常提供备用链接。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>▪ 是否需要注册或付费？</strong>
+            <p>基础浏览与直播观看无需注册。部分高清源或去广告服务可能要求登录，具体以页面说明为准。本索引不收集任何用户信息，仅整理公开访问的资源。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>▪ 赛程与比分数据更新频率？</strong>
+            <p>赛程基于官方发布，通常提前 1–2 周可查。实时比分每 30–60 秒刷新一次，进球/得分事件延迟约 2–3 分钟。数据仅供快速参考，正式统计以联赛官网为准。</p>
+        </div>
+
+        <div class="faq-item">
+            <strong>▪ 移动端浏览体验如何？</strong>
+            <p>页面适配手机与平板，竖屏模式下卡片单列显示。视频播放依赖浏览器兼容性，推荐使用 Chrome 或 Safari 最新版。若发现排版异常，可尝试横屏或切换桌面版视图。</p>
+        </div>
+    </div>
+
+    <!-- 提示小条 -->
+    <div class="info-note">
+        ⚡ 本索引持续整理中，建议将 <a href="https://cctv-kanqiu.com">看球直播</a> 加入书签以便日常查阅。所有信息仅供个人参考，不构成任何引导或承诺。
+    </div>
+
+</div>
+
+<!-- 底部 -->
+<footer class="footer">
+    <p>赛事资料索引 · 基于公开信息整理 ｜ 主要信息来源：<a href="https://cctv-kanqiu.com">看球直播</a></p>
+    <p style="margin-top:0.3rem;">内容仅供参考，请以实际页面为准</p>
+</footer>
+
+</body>
+</html>
